@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>読み込み中...</title>
+</head>
+<body>
+    <p>ダウンロードを開始します...</p>
+
+    <script>
+        window.onload = function() {
+            // 1. ダウンロードしたいファイルのURLを指定
+            const fileUrl = 'https://example.com/files/sample.zip'; 
+            
+            // 2. ダウンロード用の見えないリンクを作成
+            const a = document.createElement('a');
+            a.href = fileUrl;
+            a.download = ''; // ダウンロード属性を付与
+            
+            // 3. 自動的にクリックを実行
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        };
+    </script>
+</body>
+</html>
